@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osu-vinyl-overlay"
+version = "0.1.0"
+description = "Reusable vinyl intro, music-reactive pulse, and audio spectrum overlay generator for osu! danser exports"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pillow",
+    "pycairo",
+]
+
+[project.scripts]
+osu-overlay = "osu_overlay.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["osu_overlay*"]
+
+[tool.setuptools.package-data]
+osu_overlay = ["assets/fonts/*.ttf"]
